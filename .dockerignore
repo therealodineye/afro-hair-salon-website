@@ -1,0 +1,28 @@
+# Environment files — never bake secrets into the image
+.env
+.env.*
+!.env.example
+
+# Git and editor
+.git
+.gitignore
+.vscode
+*.code-workspace
+
+# Node and build artifacts — reinstalled/rebuilt inside Docker
+node_modules
+.next
+
+# Dev/test files
+*.md
+*.test.*
+*.spec.*
+
+# SQLite dev database
+prisma/*.db
+prisma/*.db-shm
+prisma/*.db-wal
+
+# Logs
+*.log
+npm-debug.log*

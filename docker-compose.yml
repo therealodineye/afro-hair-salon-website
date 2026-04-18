@@ -1,0 +1,40 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hair-art
+    restart: unless-stopped
+    ports:
+      - "8081:3000"
+    env_file:
+      - .env
+    environment:
+      # SQLite database — absolute path inside the container, persisted via volume
+      DATABASE_URL: "file:/data/hair-art.db"
+
+      NEXTAUTH_URL: "https://constancehairart.com"
+
+      # IMPORTANT: Replace with a new strong secret before going to production
+      # Generate one with: openssl rand -base64 32
+      NEXTAUTH_SECRET: "obwPIEayl8C7Y7YLbRa7LEGDLxmP6hGsdUzqSRMLRpM="
+
+      NODE_ENV: "production"
+      PORT: "3000"
+
+      # ── All credentials (SMTP, Gemini, Telegram) are loaded from .env ─────────
+
+    volumes:
+      # SQLite database file — survives container restarts and updates
+      - hair_art_db:/data
+
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  hair_art_db:
+    driver: local

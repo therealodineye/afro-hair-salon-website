@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  category    String
+  name        String
+  priceMin    Int
+  priceMax    Int?
+  duration    Int
+  description String?
+}
+
+model Appointment {
+  id            String   @id @default(uuid())
+  clientName    String
+  clientPhone   String
+  clientEmail   String
+  serviceId     String
+  date          DateTime
+  duration      Int
+  status        String   @default("PENDING")
+  notes         String?
+  createdAt     DateTime @default(now())
+  googleEventId String?  // Google Calendar event ID for this appointment
+  source        String   @default("website") // "website" | "google_calendar"
+}
+
+// Key-value store for system configuration (e.g. Google Calendar sync state)
+model SystemConfig {
+  key   String @id
+  value String
+}
+
+model Admin {
+  id       String @id @default(uuid())
+  username String @unique
+  password String
+}
+
+model ChatSession {
+  id        String        @id @default(uuid())
+  status    String        @default("bot") // "bot" | "handoff_pending" | "human" | "closed"
+  language  String        @default("en")  // "en" | "no"
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  messages  ChatMessage[]
+}
+
+model ChatMessage {
+  id        String      @id @default(uuid())
+  sessionId String
+  role      String      // "user" | "assistant" | "human_agent"
+  content   String
+  createdAt DateTime    @default(now())
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
