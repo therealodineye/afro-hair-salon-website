@@ -217,8 +217,9 @@ export function getAuthUrl(): string {
   const auth = buildOAuth2Client();
   return auth.generateAuthUrl({
     access_type: "offline",
-    prompt: "consent", // force refresh_token to always be returned
+    prompt: "select_account consent",
     scope: ["https://www.googleapis.com/auth/calendar.events"],
+    login_hint: process.env.SMTP_USER, // hint Google to pre-select the correct account
   });
 }
 
