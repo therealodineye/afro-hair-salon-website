@@ -72,6 +72,7 @@ export async function sendBookingEmails(
   await transport.sendMail({
     from: process.env.SMTP_FROM,
     to: process.env.OWNER_EMAIL,
+    replyTo: clientEmail,
     subject: `Ny bookingforespørsel: ${clientName} – ${serviceName}`,
     html: `
       <div style="font-family:sans-serif;max-width:600px;margin:auto">
